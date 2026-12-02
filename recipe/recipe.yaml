@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.14.0"
+  version: "0.15.0"
 
 package:
   name: pyqwest
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/p/pyqwest/pyqwest-${{ version }}.tar.gz
-  sha256: a5a1db2aeb3d63fd45fb055098adc2f7ce5169bf9e0c1fd075eb7b572dfe73fe
+  sha256: fccdf31eafa23752a9cc388d8693cf48e9ca8c7b75a856099cb872c42cd5a74d
   patches:
     - cargo-target-rustflags.patch
 
@@ -75,7 +75,8 @@ tests:
       # conftest. The deselected tests need its server or certs fixtures, and
       # test_response_content_awaitable_ensure_future is asyncio-only (the
       # conftest normally deselects it on trio).
-      - pytest -v --noconftest --import-mode=importlib tests/test_asgi.py tests/test_common.py tests/test_headers.py tests/test_multipart_encode.py tests/test_protocol_errors.py tests/test_proxy.py tests/test_request.py tests/test_response.py tests/test_timeout.py tests/test_tls_system.py tests/test_trio_bridge.py tests/test_uds.py tests/test_unwinding.py -k "not test_response_content_awaitable_ensure_future and not ca_cert_and_include_system_certs"
+      - pytest -v --noconftest --import-mode=importlib tests/test_asgi.py tests/test_common.py tests/test_headers.py tests/test_multipart_encode.py tests/test_protocol_errors.py tests/test_proxy.py tests/test_request.py tests/test_response.py tests/test_timeout.py tests/test_tls_system.py tests/test_trio_bridge.py 
+        tests/test_uds.py tests/test_unwinding.py -k "not test_response_content_awaitable_ensure_future and not ca_cert_and_include_system_certs"
   - if: is_abi3
     then:
       requirements:
