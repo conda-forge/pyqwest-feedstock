@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.15.0"
+  version: "0.16.0"
 
 package:
   name: pyqwest
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/p/pyqwest/pyqwest-${{ version }}.tar.gz
-  sha256: fccdf31eafa23752a9cc388d8693cf48e9ca8c7b75a856099cb872c42cd5a74d
+  sha256: a1476eee47b04a7dae799d65ba739585bfe6987615a14ed75a79a571272d2276
   patches:
     - cargo-target-rustflags.patch
 
